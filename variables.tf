@@ -10,6 +10,10 @@ Optional:
             - target_id (optional, block):
                 - account_id (required)
             - target_type (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +28,11 @@ EOT
         target_type = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
